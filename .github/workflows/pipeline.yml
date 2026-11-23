@@ -21,7 +21,7 @@ on:
   pull_request:
     branches:
       - master
-      - develop
+      - dev
     types:
       - opened
       - synchronize
@@ -260,10 +260,10 @@ jobs:
     needs: [changes, web-quality, infra-validate]
     if: |
       always() &&
+      github.ref == 'refs/heads/master' &&
       needs.changes.outputs.deploy_web == 'true' &&
       needs.web-quality.result == 'success' &&
       (needs.infra-validate.result == 'success' || needs.infra-validate.result == 'skipped')
-    environment: production
     permissions:
       contents: read
       id-token: write
