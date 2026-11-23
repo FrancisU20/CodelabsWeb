@@ -60,7 +60,7 @@ const notFoundPage = "/404.html";
 const notFoundCacheTtl = Duration.minutes(5);
 
 const productionSubject = (config: StaticSiteConfig): string =>
-  `repo:${config.githubOwner}/${config.githubRepository}:environment:production`;
+  `repo:${config.githubOwner}/${config.githubRepository}:ref:refs/heads/master`;
 
 export class StaticSiteStack extends Stack {
   constructor(scope: Construct, stackId: string, props: StaticSiteStackProps) {
