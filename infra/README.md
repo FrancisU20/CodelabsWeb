@@ -7,15 +7,15 @@ Guía operativa de la aplicación AWS CDK v2 que publica `codelabsecuador.com`.
 ```bash
 npm ci
 npm run build
-npm run synth -- -c stage=prod --profile codelabs-prod
+npm run synth -- -c stage=prod --profile codelabs-web-prod
 ```
 
 ## Despliegue manual
 
-Antes de desplegar se deben confirmar el perfil, la cuenta, la región y la hosted zone. El perfil local esperado es `codelabs-prod`.
+Antes de desplegar se deben confirmar el perfil, la cuenta, la región y la hosted zone. El perfil local esperado es `codelabs-web-prod`.
 
 ```bash
-npm run cdk -- deploy -c stage=prod --profile codelabs-prod
+npm run cdk -- deploy -c stage=prod --profile codelabs-web-prod
 ```
 
 El stack usa el proveedor OIDC de GitHub que ya existe en la cuenta.
