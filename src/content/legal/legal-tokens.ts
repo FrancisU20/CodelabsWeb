@@ -6,6 +6,8 @@ export const COURTESY_TRANSLATION_NOTICE = "This is a courtesy translation. The 
 
 export const EMAIL: LegalInline = { kind: "email" };
 
+export const LEGAL_EMAIL: LegalInline = { kind: "email", recipient: "legal" };
+
 export const PHONE: LegalInline = { kind: "phone" };
 
 export const PRIVACY_EMAIL: LegalInline = { kind: "privacyEmail" };

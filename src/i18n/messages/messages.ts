@@ -133,6 +133,8 @@ export type Messages = {
   };
   contact: {
     emailLabel: string;
+    supportEmailLabel: string;
+    legalEmailLabel: string;
     phoneLabel: string;
     officeLabel: string;
     labels: { name: string; company: string; email: string; project: string };
