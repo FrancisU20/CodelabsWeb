@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { buildWhatsAppLink, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PRIVACY_EMAIL, EMAIL_LINK } from "@/config/contact";
+import { buildWhatsAppLink, CONTACT_EMAIL, CONTACT_LEGAL_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PRIVACY_EMAIL } from "@/config/contact";
 import type { LegalInline } from "@/content/legal/legal-inline";
 import type { Locale } from "@/i18n/locale";
 import { legalPath } from "@/i18n/routing";
 
 const LINK_CLASS = "font-semibold text-fg underline";
 
-const emailHref = (subject?: string): string => (subject ? `${EMAIL_LINK}?subject=${encodeURIComponent(subject)}` : EMAIL_LINK);
+const emailHref = (address: string, subject?: string): string =>
+  subject ? `mailto:${address}?subject=${encodeURIComponent(subject)}` : `mailto:${address}`;
 
 const InlinePart = ({ part, locale }: { part: LegalInline; locale: Locale }) => {
   if (typeof part === "string") return part;
@@ -19,9 +20,10 @@ const InlinePart = ({ part, locale }: { part: LegalInline; locale: Locale }) => 
     );
   }
   if (part.kind === "email") {
+    const address = part.recipient === "legal" ? CONTACT_LEGAL_EMAIL : CONTACT_EMAIL;
     return (
-      <a className={LINK_CLASS} href={emailHref(part.subject)}>
-        {CONTACT_EMAIL}
+      <a className={LINK_CLASS} href={emailHref(address, part.subject)}>
+        {address}
       </a>
     );
   }

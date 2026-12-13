@@ -1,5 +1,5 @@
 import type { LegalDocument } from "../legal-document";
-import { documentLink, EMAIL, paragraph, PHONE } from "../legal-tokens";
+import { documentLink, EMAIL, LEGAL_EMAIL, paragraph, PHONE } from "../legal-tokens";
 
 export const terms: LegalDocument = {
   metaTitle: "Términos y condiciones de uso",
@@ -84,7 +84,7 @@ export const terms: LegalDocument = {
     {
       heading: "Contacto",
       blocks: [
-        paragraph("Para consultas sobre estos términos, escríbenos a ", EMAIL, " o al teléfono ", PHONE, "."),
+        paragraph("Para consultas sobre estos términos, escríbenos a ", LEGAL_EMAIL, " o al teléfono ", PHONE, "."),
       ],
     },
   ],

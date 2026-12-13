@@ -1,7 +1,9 @@
 import type { Messages } from "../messages";
 
 export const contact: Messages["contact"] = {
-  emailLabel: "Email",
+  emailLabel: "General enquiries",
+  supportEmailLabel: "Customer support",
+  legalEmailLabel: "Legal enquiries",
   phoneLabel: "Phone",
   officeLabel: "Office",
   labels: { name: "Name", company: "Company or business", email: "Email", project: "What do you want to improve?" },

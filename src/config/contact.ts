@@ -1,5 +1,9 @@
 export const CONTACT_EMAIL = "info@codelabsecuador.com";
 
+export const CONTACT_SUPPORT_EMAIL = "support@codelabsecuador.com";
+
+export const CONTACT_LEGAL_EMAIL = "legal@codelabsecuador.com";
+
 export const CONTACT_PRIVACY_EMAIL = "privacy@codelabsecuador.com";
 
 export const LEAD_CONSENT_VERSION = "2026-11-09";
